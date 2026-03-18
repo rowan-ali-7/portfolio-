@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rowan Ali — Data Scientist</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #0d0910;
+  --bg2:      #110d15;
+  --bg3:      #160f1c;
+  --bg4:      #1c1424;
+  --bg5:      #22192c;
+  --mauve:    #6b4d9a;
+  --mauve-l:  #9370c8;
+  --mauve-d:  #3d2a5e;
+  --mauve-ll: #b89de0;
+  --rose:     #a86090;
+  --text:     #b8a8d4;
+  --text-sub: #7a6a96;
+  --text-dim: #4a3d66;
+  --border:   rgba(120,80,180,0.12);
+  --border2:  rgba(120,80,180,0.22);
+  --hi:       #e8dff8;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 4rem;
+  background: rgba(13,9,16,0.94);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.1rem; color: var(--hi); text-decoration: none;
+}
+.nav-links { display: flex; gap: 2.5rem; align-items: center; }
+.nav-links a {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--text-sub); text-decoration: none; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--mauve-ll); }
+.nav-cta {
+  border: 1px solid var(--mauve-d) !important;
+  padding: 0.35rem 1rem !important; border-radius: 3px;
+  color: var(--mauve-l) !important;
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: rgba(107,77,154,0.2) !important; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 4rem 7rem; max-width: 1200px; margin: 0 auto; position: relative;
+}
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.63rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--text-dim); margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 0.8rem;
+}
+.hero-tag::before { content: ''; display: block; width: 28px; height: 1px; background: var(--mauve-d); }
+h1.hero-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(4rem, 10vw, 9rem);
+  font-weight: 400; line-height: 0.93;
+  color: var(--hi); letter-spacing: -0.02em;
+}
+h2.hero-role {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(4rem, 10vw, 9rem);
+  font-weight: 400; line-height: 0.93;
+  color: var(--mauve); letter-spacing: -0.02em; font-style: italic;
+  margin-bottom: 2.8rem;
+}
+.hero-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; }
+.hero-desc { max-width: 380px; font-size: 0.85rem; color: var(--text-sub); line-height: 1.85; }
+.hero-btns { display: flex; gap: 0.8rem; flex-shrink: 0; }
+.btn {
+  display: inline-flex; align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.63rem; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.65rem 1.4rem; border-radius: 3px;
+  text-decoration: none; transition: all 0.2s; border: none; cursor: pointer;
+}
+.btn-fill { background: var(--mauve); color: var(--hi); }
+.btn-fill:hover { background: var(--mauve-l); }
+.btn-outline { border: 1px solid var(--mauve-d); color: var(--text-sub); background: transparent; }
+.btn-outline:hover { border-color: var(--mauve-l); color: var(--mauve-ll); }
+
+/* VERTICAL NUMBER */
+.hero-side {
+  position: absolute; right: 3rem; top: 50%;
+  transform: translateY(-50%);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem; letter-spacing: 0.2em; color: var(--text-dim);
+  writing-mode: vertical-lr;
+}
+
+.sep { border: none; border-top: 1px solid var(--border); }
+
+/* SECTIONS */
+section { padding: 7rem 4rem; }
+.wrap { max-width: 1100px; margin: 0 auto; }
+.s-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--text-dim); margin-bottom: 0.4rem;
+}
+.s-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400; color: var(--hi); line-height: 1.05;
+  margin-bottom: 4rem;
+}
+
+/* ABOUT */
+#about { background: var(--bg2); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; }
+.about-text p { font-size: 0.87rem; color: var(--text-sub); line-height: 1.9; margin-bottom: 1rem; }
+.about-text p strong { color: var(--text); font-weight: 500; }
+
+.edu-card { border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+.edu-card-head {
+  padding: 0.85rem 1.4rem; border-bottom: 1px solid var(--border);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-dim);
+  background: var(--bg3);
+}
+.edu-body { padding: 1.4rem; background: var(--bg3); }
+.edu-degree { font-size: 0.9rem; font-weight: 500; color: var(--hi); margin-bottom: 0.3rem; }
+.edu-school { font-size: 0.8rem; color: var(--mauve-l); margin-bottom: 0.25rem; }
+.edu-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem; color: var(--text-dim); letter-spacing: 0.06em;
+}
+.edu-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.9rem; }
+.chip {
+  font-size: 0.59rem; padding: 0.2rem 0.55rem;
+  border: 1px solid var(--border2); border-radius: 2px;
+  color: var(--text-sub); background: var(--bg4);
+}
+
+/* SKILLS */
+#skills { background: var(--bg); }
+.skills-table { width: 100%; border-collapse: collapse; border: 1px solid var(--border); }
+.skills-table tr { border-bottom: 1px solid var(--border); }
+.skills-table tr:last-child { border-bottom: none; }
+.skills-table td { padding: 1.2rem 1.6rem; vertical-align: middle; }
+.skills-table td:first-child {
+  width: 180px; border-right: 1px solid var(--border); background: var(--bg2);
+}
+.sk-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-dim);
+}
+.tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.tag {
+  font-size: 0.67rem; padding: 0.22rem 0.65rem;
+  border: 1px solid var(--border2); border-radius: 2px;
+  color: var(--text-sub); background: var(--bg2);
+}
+
+/* EXPERIENCE */
+#experience { background: var(--bg2); }
+.tl-item {
+  display: grid; grid-template-columns: 200px 36px 1fr;
+  border-bottom: 1px solid var(--border); padding: 2rem 0;
+}
+.tl-item:last-child { border-bottom: none; }
+.tl-role {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); line-height: 1.6;
+}
+.tl-org { font-size: 0.78rem; color: var(--mauve-l); margin-top: 0.3rem; font-weight: 400; }
+.tl-center { display: flex; flex-direction: column; align-items: center; padding-top: 4px; }
+.tl-dot {
+  width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+  border: 1px solid var(--mauve-d); background: transparent;
+  box-shadow: 0 0 6px rgba(107,77,154,0.4);
+}
+.tl-line { flex: 1; width: 1px; background: var(--border); margin-top: 6px; }
+.tl-right { padding-left: 0.5rem; }
+.tl-title { font-size: 0.95rem; font-weight: 500; color: var(--hi); margin-bottom: 0.7rem; }
+.tl-list { list-style: none; }
+.tl-list li { font-size: 0.81rem; color: var(--text-sub); padding: 0.2rem 0 0.2rem 1.1rem; position: relative; }
+.tl-list li::before { content: '–'; position: absolute; left: 0; color: var(--text-dim); }
+
+/* PROJECTS */
+#projects { background: var(--bg); }
+.proj-grid {
+  display: grid; grid-template-columns: repeat(2,1fr);
+  gap: 1px; background: var(--border); border: 1px solid var(--border);
+}
+.proj-card {
+  background: var(--bg2); padding: 2rem;
+  display: flex; flex-direction: column;
+  transition: background 0.2s;
+}
+.proj-card:hover { background: var(--bg3); }
+.proj-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; }
+.proj-lang {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.57rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-dim); border: 1px solid var(--border); padding: 0.15rem 0.5rem; border-radius: 2px;
+}
+.proj-arrow { color: var(--mauve-d); font-size: 0.9rem; }
+.proj-title { font-size: 0.93rem; font-weight: 500; color: var(--hi); margin-bottom: 0.65rem; line-height: 1.3; }
+.proj-desc { font-size: 0.79rem; color: var(--text-sub); line-height: 1.75; margin-bottom: 1.2rem; flex: 1; }
+
+/* CONTACT */
+#contact { background: var(--bg2); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+.contact-intro { font-size: 0.87rem; color: var(--text-sub); line-height: 1.9; max-width: 360px; }
+.c-list { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+.c-item {
+  display: flex; align-items: center; gap: 1rem; padding: 1rem 1.4rem;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none; background: var(--bg3);
+  transition: background 0.2s;
+}
+.c-item:last-child { border-bottom: none; }
+.c-item:hover { background: var(--bg4); }
+.c-ico {
+  width: 30px; height: 30px; border-radius: 3px;
+  border: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem; color: var(--mauve-l); flex-shrink: 0; background: var(--bg4);
+}
+.c-info { display: flex; flex-direction: column; }
+.c-lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.57rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-dim);
+}
+.c-val { font-size: 0.81rem; color: var(--text); }
+
+footer {
+  background: var(--bg); text-align: center; padding: 2rem 4rem;
+  border-top: 1px solid var(--border);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.57rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-dim);
+}
+
+@media (max-width: 850px) {
+  nav { padding: 0 1.5rem; }
+  .nav-links { display: none; }
+  section { padding: 5rem 1.5rem; }
+  .hero { padding: 0 1.5rem 5rem; }
+  h1.hero-name, h2.hero-role { font-size: clamp(3rem, 14vw, 5rem); }
+  .hero-bottom { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .proj-grid { grid-template-columns: 1fr; }
+  .tl-item { grid-template-columns: 1fr; }
+  .tl-center { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Rowan Ali</a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact" class="nav-cta">Contact</a>
+  </div>
+</nav>
+
+<div style="max-width:1200px; margin:0 auto; position:relative;">
+  <div class="hero">
+    <div class="hero-side">Alexandria · Egypt · 2025</div>
+    <div class="hero-tag">Data Scientist · Alexandria University</div>
+    <h1 class="hero-name">Rowan</h1>
+    <h2 class="hero-role">Ali</h2>
+    <div class="hero-bottom">
+      <p class="hero-desc">Building data-driven solutions — from end-to-end pipelines to machine learning models — that turn complex datasets into clear, actionable decisions.</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-fill">Projects</a>
+        <a href="#contact" class="btn btn-outline">Contact</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="sep">
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="s-num">01 — About</div>
+    <h2 class="s-title">Who I am</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a Data Science student at <strong>Alexandria University</strong> with a strong foundation in data analysis, machine learning, and data engineering. My work spans the full data science lifecycle — from raw data ingestion and cleaning to building predictive models and communicating results clearly.</p>
+        <p>My experience includes building <strong>end-to-end ETL pipelines</strong> with Python and SQL during my Data Engineering traineeship at DEPI, developing ML classification models, and creating interactive analytical dashboards using R Shiny.</p>
+        <p>I work at the intersection of <strong>technical rigor and clear communication</strong>. I believe the value of data lies not in the volume of outputs, but in the quality of decisions they enable.</p>
+        <p>Outside formal projects, I contribute to the AI/ML community through <strong>IEEE SSCS</strong>, helping organize technical workshops and collaborating on applied AI initiatives.</p>
+      </div>
+      <div>
+        <div class="edu-card">
+          <div class="edu-card-head">Education</div>
+          <div class="edu-body">
+            <div class="edu-degree">B.Sc. in Data Science</div>
+            <div class="edu-school">Alexandria University · Faculty of Computing and Data Sciences</div>
+            <div class="edu-date">Expected May 2028 · Alexandria, Egypt</div>
+            <div class="edu-chips">
+              <span class="chip">Machine Learning</span>
+              <span class="chip">Probability & Statistics</span>
+              <span class="chip">Discrete Mathematics</span>
+              <span class="chip">Data Visualization</span>
+              <span class="chip">Software Engineering</span>
+              <span class="chip">Experimental Design</span>
+              <span class="chip">Survey Methodology</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="s-num">02 — Skills</div>
+    <h2 class="s-title">Technical toolkit</h2>
+    <table class="skills-table">
+      <tr>
+        <td><span class="sk-label">Languages</span></td>
+        <td><div class="tags"><span class="tag">Python</span><span class="tag">R</span><span class="tag">SQL</span><span class="tag">Java</span><span class="tag">Kotlin</span></div></td>
+      </tr>
+      <tr>
+        <td><span class="sk-label">Data Science</span></td>
+        <td><div class="tags"><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Scikit-learn</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">Plotly</span><span class="tag">ggplot2</span></div></td>
+      </tr>
+      <tr>
+        <td><span class="sk-label">ML & Statistics</span></td>
+        <td><div class="tags"><span class="tag">Random Forest</span><span class="tag">Logistic Regression</span><span class="tag">K-Means</span><span class="tag">Apriori</span><span class="tag">Time Series</span><span class="tag">Hypothesis Testing</span><span class="tag">EDA</span></div></td>
+      </tr>
+      <tr>
+        <td><span class="sk-label">Engineering</span></td>
+        <td><div class="tags"><span class="tag">ETL</span><span class="tag">Docker</span><span class="tag">AWS EC2</span><span class="tag">Git</span><span class="tag">REST APIs</span><span class="tag">R Shiny</span><span class="tag">Excel</span></div></td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="s-num">03 — Experience</div>
+    <h2 class="s-title">Where I've worked</h2>
+    <div>
+      <div class="tl-item">
+        <div>
+          <div class="tl-role">Data Engineering<br>Trainee</div>
+          <div class="tl-org">DEPI</div>
+        </div>
+        <div class="tl-center"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-right">
+          <div class="tl-title">Digital Egypt Pioneers Initiative</div>
+          <ul class="tl-list">
+            <li>Built and maintained end-to-end data pipelines using Python and SQL, integrating multiple data sources for analysis and reporting</li>
+            <li>Containerized projects with Docker to ensure fully reproducible environments</li>
+            <li>Applied data cleaning, transformation, and loading techniques on real-world datasets</li>
+            <li>Collaborated on team projects across practical data engineering scenarios</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div>
+          <div class="tl-role">AI & ML Committee<br>Member</div>
+          <div class="tl-org">IEEE SSCS</div>
+        </div>
+        <div class="tl-center"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-right">
+          <div class="tl-title">IEEE Solid-State Circuits Society</div>
+          <ul class="tl-list">
+            <li>Contributed to planning and organizing technical workshops and AI/ML initiatives</li>
+            <li>Collaborated on applied AI/ML projects and community events</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div>
+          <div class="tl-role">OC Member</div>
+          <div class="tl-org">HackerRank · EYE · AUSU</div>
+        </div>
+        <div class="tl-center"><div class="tl-dot"></div></div>
+        <div class="tl-right">
+          <div class="tl-title">HackerRank, EYE & Alexandria University Student Union</div>
+          <ul class="tl-list">
+            <li>Assisted in coordinating and managing student events across multiple organizations</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="s-num">04 — Projects</div>
+    <h2 class="s-title">Selected work</h2>
+    <div class="proj-grid">
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <span class="proj-lang">Python · ML</span>
+          <span class="proj-arrow">↗</span>
+        </div>
+        <div class="proj-title">YouTube Data Analysis & Success Prediction</div>
+        <div class="proj-desc">End-to-end pipeline on YouTube video data — cleaning, EDA, and ML classification models to predict video success and engagement levels. Identified patterns across views, likes, comments, tags, and channel performance.</div>
+        <div class="tags"><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">Random Forest</span><span class="tag">Logistic Regression</span></div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <span class="proj-lang">Python · Algorithms</span>
+          <span class="proj-arrow">↗</span>
+        </div>
+        <div class="proj-title">Flood Fill Game with GUI & AI Simulation</div>
+        <div class="proj-desc">Interactive Flood Fill puzzle game built with Tkinter, featuring multiple difficulty levels, move tracking, and an AI-based automated solver using DFS. Includes analytics — move history, completion tracking, and color distribution charts.</div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Tkinter</span><span class="tag">DFS</span><span class="tag">GUI</span><span class="tag">Data Structures</span></div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <span class="proj-lang">Java · Data Structures</span>
+          <span class="proj-arrow">↗</span>
+        </div>
+        <div class="proj-title">University Enrollment System</div>
+        <div class="proj-desc">Console-based university course management system built with custom linked list and stack structures in Java. Supports student and course management, enrollment queries, ID-based sorting, and a full undo/redo mechanism for enrollment actions.</div>
+        <div class="tags"><span class="tag">Java</span><span class="tag">Linked Lists</span><span class="tag">Stack</span><span class="tag">Undo / Redo</span><span class="tag">OOP</span><span class="tag">Sorting</span></div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <span class="proj-lang">R · Shiny</span>
+          <span class="proj-arrow">↗</span>
+        </div>
+        <div class="proj-title">Retail Market Basket Analysis</div>
+        <div class="proj-desc">R-based analysis and interactive Shiny dashboard for retail transaction data. Includes data cleaning, outlier removal, EDA, K-Means clustering, and Apriori association rule mining. Dashboard supports dynamic city-level and payment-type filtering.</div>
+        <div class="tags"><span class="tag">R</span><span class="tag">Shiny</span><span class="tag">ggplot2</span><span class="tag">K-Means</span><span class="tag">Apriori</span><span class="tag">dplyr</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="s-num">05 — Contact</div>
+    <h2 class="s-title">Let's connect</h2>
+    <div class="contact-grid">
+      <p class="contact-intro">I'm open to internship opportunities, collaborative projects, and conversations around data science. Whether you have a question, a project idea, or just want to connect — feel free to reach out.</p>
+      <div class="c-list">
+        <a href="mailto:rowanalimohamed7@gmail.com" class="c-item">
+          <div class="c-ico">@</div>
+          <div class="c-info">
+            <span class="c-lbl">Email</span>
+            <span class="c-val">rowanalimohamed7@gmail.com</span>
+          </div>
+        </a>
+        <a href="https://wa.me/201275590654" target="_blank" class="c-item">
+          <div class="c-ico">WA</div>
+          <div class="c-info">
+            <span class="c-lbl">WhatsApp</span>
+            <span class="c-val">+20 127 559 0654</span>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/rowan" target="_blank" class="c-item">
+          <div class="c-ico">in</div>
+          <div class="c-info">
+            <span class="c-lbl">LinkedIn</span>
+            <span class="c-val">linkedin.com/in/rowan</span>
+          </div>
+        </a>
+        <a href="https://github.com/rowan" target="_blank" class="c-item">
+          <div class="c-ico">gh</div>
+          <div class="c-info">
+            <span class="c-lbl">GitHub</span>
+            <span class="c-val">github.com/rowan</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Rowan Ali · Data Scientist · Alexandria, Egypt · 2025</footer>
+
+</body>
+</html>
